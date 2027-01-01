@@ -3,92 +3,111 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111315">
-  <title>NEXA — Your learning space</title>
+  <meta name="theme-color" content="#f7f8fa">
+  <title>NEXA — Learn with clarity</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="app-shell">
-  <aside class="sidebar" id="sidebar">
-    <div class="brand-row">
-      <div class="brand">NEXA<span class="brand-dot">.</span></div>
-      <button class="icon-btn sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">◧</button>
-    </div>
-    <div class="nav-label">WORKSPACE</div>
-    <nav class="main-nav">
-      <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
-      <button class="nav-item" data-page="notes"><span class="nav-icon">▤</span>Notes</button>
-      <button class="nav-item" data-page="recall"><span class="nav-icon">☷</span>NEXA Recall</button>
-      <button class="nav-item" data-page="progress"><span class="nav-icon">⌁</span>Progress</button>
-      <button class="nav-item" data-page="brain"><span class="nav-icon">✳</span>NEXA Brain</button>
-    </nav>
-    <div class="sidebar-bottom">
-      <div class="side-progress">
-        <div class="side-progress-head"><span>YOUR JOURNEY</span><span id="sideLevel">LV. 01</span></div>
-        <div class="progress-track"><div class="progress-fill" id="sideProgressFill"></div></div>
-        <div class="side-progress-foot"><span id="sidePoints">0 / 100 XP</span><span>Next level</span></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="NEXA home"><span class="brand-mark">N</span><span>NEXA</span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="home"><span>⌂</span> Home</button>
+        <button class="nav-item" data-view="notes"><span>▤</span> My notes</button>
+        <button class="nav-item" data-view="recall"><span>◈</span> NEXA Recall</button>
+        <button class="nav-item" data-view="progress"><span>⌁</span> Progress</button>
+      </nav>
+      <div class="side-label subjects-label">YOUR SUBJECTS <button id="addSubject" class="tiny-plus" title="Add subject">+</button></div>
+      <div id="subjectNav" class="subject-nav"></div>
+      <div class="sidebar-bottom">
+        <div class="mini-profile"><div class="avatar">A</div><div><b>Aniq</b><small>Personal workspace</small></div><span class="more">···</span></div>
       </div>
-      <button class="profile-chip" data-page="profile">
-        <div class="avatar">A</div><div class="profile-copy"><strong>Aniq</strong><small>Personal workspace</small></div><span class="profile-more">⌄</span>
-      </button>
-    </div>
-  </aside>
+    </aside>
 
-  <main class="main-area">
-    <header class="topbar">
-      <button class="mobile-menu icon-btn" id="mobileMenu" aria-label="Open menu">☰</button>
-      <div class="breadcrumb"><span class="crumb-icon">▦</span><span id="crumbText">Dashboard</span></div>
-      <div class="topbar-right"><span class="date-label" id="todayDate"></span><button class="icon-btn" id="themeToggle" title="Toggle theme">☾</button></div>
-    </header>
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">N</span> NEXA</div>
+        <div class="crumb" id="crumb">Workspace / Home</div>
+        <div class="top-actions"><span class="date-chip" id="today"></span><button class="icon-btn" id="quickAdd" title="New note">＋</button></div>
+      </header>
 
-    <section class="page active-page" id="page-dashboard">
-      <div class="page-heading"><div><div class="eyebrow">YOUR LEARNING SPACE</div><h1 id="greeting">Good evening, Aniq.</h1><p class="subheading">A little progress, consistently. Let's get into it.</p></div><div class="heading-mark">N<span>.</span></div></div>
-      <section class="focus-banner">
-        <div class="focus-copy"><div class="banner-kicker"><span class="live-dot"></span> TODAY'S FOCUS <span class="kicker-divider">/</span> SMART REVISION</div><h2 id="focusTitle">Build your next breakthrough.</h2><p id="focusDescription">Choose a subject, capture what you learn, and turn it into lasting knowledge.</p><button class="light-button" data-go="notes">Open your notes <span>↗</span></button></div>
-        <div class="mascot-wrap"><div class="mascot-shadow"></div><div class="mascot" aria-label="NEXA mascot"><div class="mascot-ear left"></div><div class="mascot-ear right"></div><div class="mascot-face"><div class="eyes"><i></i><i></i></div><div class="cheeks"><i></i><i></i></div><div class="mouth"></div></div><div class="mascot-body"><div class="hood-string"></div></div><div class="mascot-feet"><i></i><i></i></div></div><span class="mascot-caption">NEXA is here.</span></div>
+      <section id="homeView" class="view active-view">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow" id="greeting">YOUR LEARNING SPACE</p>
+            <h1>Welcome back, Aniq<span class="period">.</span></h1>
+            <p class="muted">A little progress, every day.</p>
+          </div>
+          <div class="mascot-wrap" aria-label="NEXA mascot">
+            <div class="mascot-shadow"></div>
+            <div class="mascot"><div class="ear left"></div><div class="ear right"></div><div class="eyes"><i></i><i></i></div><div class="cheeks"></div></div>
+            <span class="mascot-spark">✦</span>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <article class="card focus-card">
+            <div class="card-top"><div><span class="eyebrow">YOUR FOCUS</span><h2>Make today count.</h2></div><span class="soft-icon">◷</span></div>
+            <p class="muted">One focused session is a good place to start.</p>
+            <div class="focus-bottom"><div><strong id="focusMinutes">0</strong><small>focus minutes today</small></div><button class="primary-btn" data-open="timer">Start focus <span>↗</span></button></div>
+          </article>
+          <article class="card tree-card">
+            <div class="card-top"><div><span class="eyebrow">LEARNING TREE</span><h2>Your knowledge grows.</h2></div><span class="soft-icon">✳</span></div>
+            <div class="tree-visual"><div class="tree-line"></div><span class="tree-node n1">✦</span><span class="tree-node n2">✧</span><span class="tree-node n3">✧</span><span class="tree-node n4">✧</span></div>
+            <div class="tree-foot"><span><b id="points">0</b> learning points</span><span id="level">Seed · Level 1</span></div>
+          </article>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow">OVERVIEW</span><h2>Your learning, at a glance</h2></div><button class="text-btn" data-view="progress">View progress ↗</button></div>
+        <div class="stats-grid">
+          <div class="stat-card"><span class="stat-icon">▤</span><strong id="noteCount">0</strong><span>Notes created</span></div>
+          <div class="stat-card"><span class="stat-icon">◈</span><strong id="quizCount">0</strong><span>Recall sessions</span></div>
+          <div class="stat-card"><span class="stat-icon">◷</span><strong id="streakCount">0</strong><span>Focus sessions</span></div>
+        </div>
+
+        <div class="section-heading lower-heading"><div><span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span><h2>Recent notes</h2></div><button class="text-btn" data-view="notes">All notes ↗</button></div>
+        <div id="recentNotes" class="recent-list"><div class="empty-state">Your recent notes will appear here.</div></div>
       </section>
-      <div class="section-head"><div><div class="eyebrow">GET STARTED</div><h2>Quick actions</h2></div><span class="section-note">Pick up where your curiosity takes you.</span></div>
-      <div class="quick-grid">
-        <button class="quick-card lavender" data-go="notes"><span class="quick-icon">＋</span><span class="quick-title">Create a note</span><span class="quick-desc">Capture a new idea</span><span class="card-arrow">↗</span></button>
-        <button class="quick-card blue" data-go="recall"><span class="quick-icon">☷</span><span class="quick-title">Start a recall quiz</span><span class="quick-desc">Test what you remember</span><span class="card-arrow">↗</span></button>
-        <button class="quick-card amber" data-go="progress"><span class="quick-icon">⌁</span><span class="quick-title">View your progress</span><span class="quick-desc">See your learning tree</span><span class="card-arrow">↗</span></button>
-      </div>
-      <div class="dashboard-lower">
-        <section class="panel recent-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR ACTIVITY</div><h2>Recent sessions</h2></div><button class="text-button" data-go="progress">View all ↗</button></div><div id="recentSessions" class="session-list"><div class="empty-state">Your learning sessions will appear here.</div></div></section>
-        <section class="panel focus-panel"><div class="panel-heading"><div><div class="eyebrow">STAY IN FLOW</div><h2>Focus timer</h2></div><span class="status-pill"><i></i> READY</span></div><div class="timer-display" id="miniTimer">25:00</div><div class="timer-caption">A focused session starts with one step.</div><div class="timer-actions"><button class="primary-button" id="miniStart">Start focus</button><button class="subtle-button" data-go="brain">Open timer</button></div></section>
-      </div>
-    </section>
 
-    <section class="page" id="page-notes">
-      <div class="page-heading"><div><div class="eyebrow">YOUR KNOWLEDGE LIBRARY</div><h1>Notes</h1><p class="subheading">Organise your thoughts. Build understanding.</p></div><button class="primary-button" id="newNoteBtn">＋ New note</button></div>
-      <div class="notes-layout"><aside class="subject-panel panel"><div class="panel-heading"><h2>Subjects</h2><span class="count-pill" id="subjectCount">5</span></div><div id="subjectList" class="subject-list"></div></aside><section class="editor-panel panel"><div class="editor-top"><div><div class="eyebrow" id="editorSubject">SELECT A SUBJECT</div><input id="noteTitle" class="title-input" placeholder="Untitled note"></div><button class="primary-button" id="saveNote">Save note</button></div><textarea id="noteBody" class="note-editor" placeholder="Start writing your thoughts here...&#10;&#10;Tip: Explain the idea in your own words."></textarea><div class="editor-footer"><span id="saveStatus">Saved locally on this device</span><button class="text-button" id="analyseNote">Analyse note ↗</button></div></section></div>
-    </section>
+      <section id="notesView" class="view">
+        <div class="page-heading"><div><span class="eyebrow">YOUR KNOWLEDGE LIBRARY</span><h1>My notes<span class="period">.</span></h1><p class="muted">Collect ideas. Connect concepts. Understand more.</p></div><button class="primary-btn" id="newNote">＋ New note</button></div>
+        <div class="filter-row"><div id="subjectFilters" class="filter-pills"></div><input id="noteSearch" class="search-input" placeholder="Search your notes…"></div>
+        <div id="notesGrid" class="notes-grid"></div>
+      </section>
 
-    <section class="page" id="page-recall">
-      <div class="page-heading"><div><div class="eyebrow">ACTIVE RECALL</div><h1>NEXA Recall</h1><p class="subheading">Strengthen memory by retrieving what you've learned.</p></div></div>
-      <div class="recall-hero panel"><div><div class="eyebrow">YOUR NEXT SESSION</div><h2>Turn notes into questions.</h2><p>Choose a saved note and NEXA will create a simple practice set from its content. For now, question generation is local and rule-based.</p></div><div class="recall-symbol">?</div></div>
-      <section class="panel quiz-panel"><div class="panel-heading"><div><div class="eyebrow">PRACTICE</div><h2>Build a quiz</h2></div></div><label class="field-label" for="quizNote">Choose a note</label><select id="quizNote" class="select-field"><option value="">Select a saved note</option></select><button class="primary-button" id="generateQuiz">Generate questions</button><div id="quizArea" class="quiz-area"><div class="empty-state">Your practice questions will appear here.</div></div></section>
-    </section>
+      <section id="editorView" class="view">
+        <div class="editor-head"><button class="back-btn" id="backNotes">← All notes</button><span class="save-status" id="saveStatus">Saved locally</span></div>
+        <div class="editor-layout">
+          <div class="editor-main">
+            <input id="noteTitle" class="title-input" placeholder="Untitled note">
+            <div class="editor-meta"><select id="noteSubject"></select><span id="noteDate"></span></div>
+            <textarea id="noteBody" class="note-body" placeholder="Start writing your thoughts here…&#10;&#10;Tip: explain the concept in your own words."></textarea>
+            <div class="editor-tools"><button class="tool-btn" id="recordBtn">◉ Record / transcribe</button><button class="tool-btn" id="analyseBtn">✧ Analyse note</button><button class="tool-btn" id="makeQuizBtn">◈ Create Recall quiz</button></div>
+            <p class="tiny-note" id="recordHint">Transcription uses your browser's speech recognition when supported.</p>
+          </div>
+          <aside class="insight-panel"><span class="eyebrow">NEXA INSIGHT</span><h3>Understand your notes.</h3><p class="muted small">Analyse your writing to find key ideas and create a quick study outline.</p><div id="analysisResult" class="analysis-result"><div class="insight-empty">Your note insights will show here.</div></div></aside>
+        </div>
+      </section>
 
-    <section class="page" id="page-progress">
-      <div class="page-heading"><div><div class="eyebrow">THE BIGGER PICTURE</div><h1>Your progress</h1><p class="subheading">Every session adds a branch to your learning.</p></div></div>
-      <div class="stats-grid"><div class="stat-card panel"><span class="stat-label">TOTAL XP</span><strong id="totalXP">0</strong><small>Learning points earned</small></div><div class="stat-card panel"><span class="stat-label">NOTES CREATED</span><strong id="totalNotes">0</strong><small>Ideas captured</small></div><div class="stat-card panel"><span class="stat-label">SESSIONS</span><strong id="totalSessions">0</strong><small>Focus and recall sessions</small></div></div>
-      <section class="panel tree-panel"><div class="panel-heading"><div><div class="eyebrow">NEXA LEARNING TREE</div><h2>Knowledge grows here</h2></div><span class="level-tag" id="levelTag">LEVEL 1</span></div><div class="tree-visual"><div class="tree-root">NEXA</div><div class="tree-branches"><div class="branch"><span class="branch-node">✳</span><strong>Understand</strong><small>Build foundations</small></div><div class="branch"><span class="branch-node">⌁</span><strong>Connect</strong><small>Link ideas together</small></div><div class="branch"><span class="branch-node">↗</span><strong>Recall</strong><small>Strengthen memory</small></div></div></div><p class="tree-note">Your branches develop as you save notes and complete practice sessions.</p></section>
-    </section>
+      <section id="recallView" class="view">
+        <div class="page-heading"><div><span class="eyebrow">ACTIVE RECALL</span><h1>NEXA Recall<span class="period">.</span></h1><p class="muted">Turn what you have written into a chance to remember.</p></div></div>
+        <div id="recallContent" class="recall-card"><div class="recall-symbol">◈</div><h2>Ready to test your understanding?</h2><p class="muted">Create a quiz from one of your notes. Questions are generated from the content you provide.</p><button class="primary-btn" data-view="notes">Choose a note ↗</button></div>
+      </section>
 
-    <section class="page" id="page-brain">
-      <div class="page-heading"><div><div class="eyebrow">YOUR STUDY COMPANION</div><h1>NEXA Brain</h1><p class="subheading">A quiet space to focus and think clearly.</p></div></div>
-      <div class="brain-grid"><section class="panel timer-panel"><div class="eyebrow">POMODORO</div><h2>Focus session</h2><div class="timer-display large" id="bigTimer">25:00</div><div class="timer-mode"><button class="mode-btn selected" data-minutes="25">Focus · 25m</button><button class="mode-btn" data-minutes="5">Short break · 5m</button><button class="mode-btn" data-minutes="15">Long break · 15m</button></div><div class="timer-actions centered"><button class="primary-button" id="bigStart">Start</button><button class="subtle-button" id="resetTimer">Reset</button></div></section><section class="panel brain-note"><div class="eyebrow">A SMALL REMINDER</div><h2>Focus on the next step.</h2><p>You don't need to finish everything at once. Give one task your full attention, then take a proper break.</p><div class="brain-orbit">✳</div></section></div>
-    </section>
+      <section id="progressView" class="view">
+        <div class="page-heading"><div><span class="eyebrow">YOUR JOURNEY</span><h1>Progress<span class="period">.</span></h1><p class="muted">Small steps become meaningful growth.</p></div></div>
+        <div class="progress-layout"><article class="card progress-main"><span class="eyebrow">LEARNING POINTS</span><div class="big-number" id="progressPoints">0</div><div class="progress-track"><div id="progressFill"></div></div><p class="muted small" id="progressLabel">Create notes and complete focus sessions to grow your tree.</p><div class="milestones"><span>✦ Seed</span><span>✧ Sprout</span><span>✧ Branch</span><span>✧ Canopy</span></div></article><article class="card"><span class="eyebrow">ACTIVITY</span><h2>Your study rhythm</h2><div id="activitySummary" class="activity-summary">Your activity will build up here as you study.</div></article></div>
+      </section>
 
-    <section class="page" id="page-profile">
-      <div class="page-heading"><div><div class="eyebrow">YOUR SPACE</div><h1>Profile</h1><p class="subheading">Make NEXA feel like your own.</p></div></div>
-      <section class="panel profile-panel"><div class="profile-large-avatar">A</div><div><h2>Aniq</h2><p class="subheading">Personal learning workspace</p></div></section><section class="panel settings-panel"><div class="panel-heading"><h2>Appearance</h2></div><p>Dark theme is your default look.</p><button class="subtle-button" id="profileTheme">Switch to light theme</button></section>
-    </section>
-  </main>
-</div>
-<div class="toast" id="toast"></div>
-<script src="app.js"></script>
+      <section id="timerView" class="view">
+        <div class="page-heading"><div><span class="eyebrow">DEEP WORK</span><h1>Focus timer<span class="period">.</span></h1><p class="muted">Give one thing your full attention.</p></div></div>
+        <div class="timer-card"><div class="timer-tabs"><button class="timer-tab selected" data-min="25">Focus</button><button class="timer-tab" data-min="15">Short break</button><button class="timer-tab" data-min="5">Reset</button></div><div id="timerDisplay" class="timer-display">25:00</div><div class="timer-sub">MINUTES OF FOCUS</div><div class="timer-actions"><button class="primary-btn" id="timerStart">Start</button><button class="secondary-btn" id="timerReset">Reset</button></div><p class="muted small">A completed focus session adds learning points.</p></div>
+      </section>
+    </main>
+  </div>
+  <nav class="mobile-nav"><button class="active" data-view="home">⌂<small>Home</small></button><button data-view="notes">▤<small>Notes</small></button><button data-view="recall">◈<small>Recall</small></button><button data-view="progress">⌁<small>Progress</small></button></nav>
+  <script src="app.js"></script>
 </body>
 </html>
