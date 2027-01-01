@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#121212" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>NEXA — Personal Learning Ecosystem</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #121212;
+      --bg-secondary: #191919;
+      --bg-card: #202020;
+      --bg-elevated: #282828;
+      --border: #303030;
+      --text-primary: #F2F2F2;
+      --text-secondary: #A1A1AA;
+      --text-disabled: #66666E;
+      --accent: #A78BFA;
+      --accent-hover: #906EF8;
+      --accent-soft: rgba(167, 139, 250, 0.14);
+      --success: #81C995;
+      --warning: #E5B96B;
+      --error: #E77C83;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --transition-fast: 120ms ease;
+      --transition-med: 200ms ease;
+    }
+
+    [data-theme="light"] {
+      --bg-main: #F5F5F5;
+      --bg-secondary: #EEEEEE;
+      --bg-card: #FFFFFF;
+      --bg-elevated: #F8F8FA;
+      --border: #E2E2E2;
+      --text-primary: #202020;
+      --text-secondary: #737373;
+      --text-disabled: #A1A1AA;
+      --accent: #8064C9;
+      --accent-hover: #6D50B8;
+      --accent-soft: rgba(128, 100, 201, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      overflow-x: hidden;
+    }
+
+    .app-shell { display: flex; width: 100%; min-height: 100vh; }
+
+    .sidebar {
+      width: 240px;
+      background: var(--bg-secondary);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: fixed;
+      top: 0; bottom: 0; left: 0;
+      z-index: 40;
+    }
+
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      padding: 4px 10px 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .brand-mark {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: var(--accent-soft); border: 1px solid var(--accent);
+      display: grid; place-items: center;
+      color: var(--accent); font-weight: 700; font-size: 14px;
+    }
+
+    .brand-name { font-weight: 700; letter-spacing: 0.08em; font-size: 16px; }
+    .nav-list { display: flex; flex-direction: column; gap: 4px; }
+
+    .nav-btn {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 12px; border-radius: var(--radius-sm);
+      border: 1px solid transparent; background: transparent;
+      color: var(--text-secondary); font-family: inherit;
+      font-size: 14px; font-weight: 500; cursor: pointer;
+      transition: all var(--transition-fast); text-align: left;
+    }
+
+    .nav-btn:hover { background: var(--bg-card); color: var(--text-primary); }
+    .nav-btn.active { background: var(--accent-soft); color: var(--accent); border-color: rgba(167, 139, 250, 0.25); }
+
+    .main-area { flex: 1; margin-left: 240px; padding: 28px 32px; max-width: 1360px; }
+
+    h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+    h2 { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+    h3 { font-size: 16px; font-weight: 600; }
+    .muted { color: var(--text-secondary); font-size: 13px; }
+    .label-xs { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); font-weight: 600; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 13px; border-radius: var(--radius-sm);
+      font-family: inherit; font-size: 13px; font-weight: 500;
+      cursor: pointer; border: 1px solid var(--border);
+      background: var(--bg-elevated); color: var(--text-primary);
+      transition: all var(--transition-fast);
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent); color: #121212; border-color: var(--accent); font-weight: 600; }
+    .btn-danger { color: var(--error); border-color: rgba(231, 124, 131, 0.3); }
+
+    input, select {
+      background: var(--bg-secondary); border: 1px solid var(--border);
+      color: var(--text-primary); border-radius: var(--radius-sm);
+      padding: 9px 12px; font-family: inherit; font-size: 14px; width: 100%; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent); }
+
+    .grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .grid-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; }
+    .stat-val { font-size: 22px; font-weight: 700; margin-top: 4px; }
+
+    /* Mascot */
+    .mascot-box {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--bg-secondary); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 10px 12px;
+    }
+
+    .mascot-bot {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #FFFFFF, #CBD5E1);
+      border: 2px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; animation: floatBot 3.6s ease-in-out infinite;
+    }
+
+    .mascot-visor {
+      width: 28px; height: 13px; background: #18181B; border-radius: 99px;
+      display: flex; align-items: center; justify-content: space-around; padding: 0 4px;
+    }
+
+    .mascot-eye { width: 5px; height: 5px; border-radius: 50%; background: #A78BFA; animation: blinkEye 4.5s infinite; }
+    .mascot-bot.celebrating { animation: celebrateBot 0.6s ease infinite; }
+    .mascot-bot.thinking .mascot-eye { background: #E5B96B; }
+    .mascot-bot.studying .mascot-eye { background: #81C995; }
+
+    @keyframes floatBot { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    @keyframes celebrateBot { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-5px) scale(1.06); } }
+    @keyframes blinkEye { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+
+    .notes-layout { display: grid; grid-template-columns: 250px 1fr; gap: 16px; }
+    .folder-item, .note-list-item {
+      padding: 8px 10px; border-radius: var(--radius-sm); cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 13px; color: var(--text-secondary);
+    }
+    .folder-item.active, .note-list-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+
+    .editor-toolbar {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 10px;
+    }
+
+    .editor-surface {
+      min-height: 240px; background: var(--bg-secondary); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px; outline: none; line-height: 1.6;
+    }
+
+    .brain-card {
+      margin-top: 14px; background: var(--bg-secondary);
+      border: 1px solid rgba(167, 139, 250, 0.3); border-radius: var(--radius-md); padding: 14px;
+    }
+
+    .pill {
+      display: inline-block; padding: 3px 9px; border-radius: 99px;
+      font-size: 12px; background: var(--accent-soft); color: var(--accent); margin: 2px 4px 2px 0;
+    }
+
+    .timer-display { font-size: 52px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: center; margin: 14px 0; }
+    .tree-stage-box { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px; text-align: center; }
+    .progress-bar-bg { width: 100%; height: 8px; background: var(--bg-elevated); border-radius: 99px; overflow: hidden; margin: 8px 0; }
+    .progress-bar-fill { height: 100%; background: var(--accent); transition: width 350ms ease; }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .toast {
+      position: fixed; bottom: 80px; right: 16px; left: 16px; max-width: 360px; margin: 0 auto;
+      background: var(--bg-elevated); border: 1px solid var(--accent);
+      color: var(--text-primary); padding: 10px 14px; border-radius: var(--radius-sm);
+      font-size: 13px; text-align: center; z-index: 100; opacity: 0; pointer-events: none; transition: opacity 180ms ease;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 860px) {
+      .sidebar {
+        top: auto; bottom: 0; left: 0; right: 0; width: 100%; height: 64px;
+        flex-direction: row; padding: 6px 8px; border-right: none; border-top: 1px solid var(--border);
+      }
+      .brand, .sidebar-footer { display: none; }
+      .nav-list { flex-direction: row; width: 100%; justify-content: space-around; }
+      .nav-btn { flex-direction: column; gap: 2px; padding: 6px 8px; font-size: 11px; }
+      .main-area { margin-left: 0; padding: 18px 14px 86px; }
+      .grid-2, .notes-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <div class="brand-mark">N</div>
+        <div>
+          <div class="brand-name">NEXA</div>
+          <div style="font-size:11px;color:var(--text-secondary)">Learning Ecosystem</div>
+        </div>
+      </div>
+      <nav class="nav-list">
+        <button class="nav-btn active" data-view="dashboard"><span>◈</span> Dashboard</button>
+        <button class="nav-btn" data-view="notes"><span>✎</span> Notes</button>
+        <button class="nav-btn" data-view="recall"><span>❖</span> Recall</button>
+        <button class="nav-btn" data-view="progress"><span>✦</span> Tree</button>
+        <button class="nav-btn" data-view="settings"><span>⚙</span> Brain & Set</button>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="mascot-box">
+        <div class="mascot-bot" id="sidebarMascot">
+          <div class="mascot-visor"><div class="mascot-eye"></div><div class="mascot-eye"></div></div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:600">NEXA Companion</div>
+          <div style="font-size:11px;color:var(--text-secondary)" id="mascotMsg">Ready to learn.</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:10px;">
+      <div>
+        <h1 id="greetingText">Welcome back</h1>
+        <p class="muted" id="currentDateText"></p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="pill" id="headerPointsBadge">0 LP</span>
+        <button class="btn" onclick="switchView('settings')">⚙</button>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section id="view-dashboard" class="view active">
+      <div class="grid-stats">
+        <div class="card">
+          <div class="label-xs">Points</div>
+          <div class="stat-val" id="statPoints">0</div>
+          <div class="muted" id="statTreeStage">Stage 1</div>
+        </div>
+        <div class="card">
+          <div class="label-xs">Notes</div>
+          <div class="stat-val" id="statNotes">0</div>
+          <div class="muted" id="statAnalysed">0 analysed</div>
+        </div>
+        <div class="card">
+          <div class="label-xs">Accuracy</div>
+          <div class="stat-val" id="statAccuracy">—</div>
+          <div class="muted" id="statQuizzes">0 quizzes</div>
+        </div>
+        <div class="card">
+          <div class="label-xs">Focus</div>
+          <div class="stat-val" id="statFocus">0m</div>
+          <div class="muted" id="statSessions">0 sessions</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="card">
+            <h2 style="margin-bottom:10px;">Quick Actions</h2>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="btn btn-primary" onclick="createNewNoteFlow()">+ New Note</button>
+              <button class="btn" onclick="switchView('recall')">❖ Recall Quiz</button>
+              <button class="btn" onclick="switchView('progress')">✦ Open Tree</button>
+              <button class="btn" onclick="focusTimerStart()">⏱ Focus</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 style="margin-bottom:10px;">Continue Learning</h2>
+            <div id="continueLearningList" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+
+          <div class="card">
+            <h2 style="margin-bottom:10px;">Recent Activity</h2>
+            <div id="recentActivityList" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h2>NEXA Focus</h2>
+              <span class="pill" id="timerModeBadge">Focus</span>
+            </div>
+            <div style="display:flex;gap:6px;margin-top:12px;">
+              <button class="btn" style="flex:1" onclick="setTimerMode('focus')">Focus</button>
+              <button class="btn" style="flex:1" onclick="setTimerMode('short')">Short</button>
+              <button class="btn" style="flex:1" onclick="setTimerMode('long')">Long</button>
+            </div>
+            <div class="timer-display" id="timerDisplay">25:00</div>
+            <div style="display:flex;gap:8px;justify-content:center;">
+              <button class="btn btn-primary" id="timerToggleBtn" onclick="toggleTimer()">Start</button>
+              <button class="btn" onclick="resetTimer()">Reset</button>
+              <button class="btn" onclick="skipTimer()">Skip</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <h2>NEXA Tree</h2>
+              <span class="muted" id="dashNextMilestone">Next: 100 LP</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="dashTreeProgress" style="width:0%"></div>
+            </div>
+            <p class="muted">Grow your tree by writing notes, running quizzes, and completing focus timers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTES -->
+    <section id="view-notes" class="view">
+      <div class="notes-layout">
+        <div class="card" style="padding:14px;display:flex;flex-direction:column;gap:10px;">
+          <input type="text" id="noteSearchInput" placeholder="Search notes..." oninput="renderNotesSidebar()">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="label-xs">Folders</span>
+            <button class="btn" style="padding:4px 8px;font-size:12px;" onclick="createFolder()">+ Folder</button>
+          </div>
+          <div id="folderList"></div>
+          <hr style="border:none;border-top:1px solid var(--border);">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="label-xs">Notes</span>
+            <button class="btn btn-primary" style="padding:4px 8px;font-size:12px;" onclick="createNote()">+ Note</button>
+          </div>
+          <div id="notesList" style="display:flex;flex-direction:column;gap:4px;"></div>
+        </div>
+
+        <div class="card">
+          <div id="emptyEditorState" style="text-align:center;padding:40px 16px;">
+            <h3>Select or create a note</h3>
+            <p class="muted" style="margin:8px 0 14px;">Organise subjects and extract concepts with NEXA Brain.</p>
+            <button class="btn btn-primary" onclick="createNote()">Create Note</button>
+          </div>
+
+          <div id="activeEditorContainer" style="display:none;">
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap;">
+              <input type="text" id="noteTitleInput" placeholder="Note title..." style="font-size:16px;font-weight:600;flex:1;min-width:160px;" oninput="scheduleAutoSave()">
+              <select id="noteFolderSelect" style="width:135px;" onchange="scheduleAutoSave()"></select>
+              <span class="muted" id="saveStatusLabel">Saved</span>
+              <button class="btn btn-danger" onclick="deleteCurrentNote()">Delete</button>
+            </div>
+
+            <div class="editor-toolbar">
+              <button class="btn" onclick="execFormat('bold')"><b>B</b></button>
+              <button class="btn" onclick="execFormat('italic')"><i>I</i></button>
+              <button class="btn" onclick="execFormat('formatBlock','H2')">H2</button>
+              <button class="btn" onclick="execFormat('insertUnorderedList')">• List</button>
+              <button class="btn" onclick="insertHighlight()">Highlight</button>
+              <button class="btn" onclick="insertChecklist()">☑ Check</button>
+              <button class="btn" id="micRecordBtn" onclick="toggleSpeechTranscription()">🎙 Voice</button>
+              <button class="btn btn-primary" onclick="analyseCurrentNote()">✦ Analyse</button>
+            </div>
+
+            <div id="noteEditorSurface" class="editor-surface" contenteditable="true" oninput="scheduleAutoSave()"></div>
+            <div class="muted" style="margin-top:8px;display:flex;justify-content:space-between;flex-wrap:wrap;">
+              <span id="noteTimestampLabel">Last edited: Just now</span>
+              <span id="speechStatusLabel"></span>
+            </div>
+
+            <div class="brain-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;">
+                <h3>NEXA Brain</h3>
+                <button class="btn" style="padding:5px 10px;font-size:12px;" onclick="generateQuizFromCurrentNote()">Quiz This Note</button>
+              </div>
+              <div id="brainAnalysisContent" class="muted">Tap "Analyse" to extract key concepts and definitions.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECALL -->
+    <section id="view-recall" class="view">
+      <div class="grid-2">
+        <div class="card">
+          <h2 style="margin-bottom:6px;">NEXA Recall</h2>
+          <p class="muted" style="margin-bottom:14px;">Test yourself using questions generated from your analysed notes.</p>
+          <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+            <select id="quizSourceSelect" style="flex:1;min-width:180px;">
+              <option value="all">All Analysed Notes</option>
+            </select>
+            <button class="btn btn-primary" onclick="startGeneratedQuiz()">Generate Quiz</button>
+          </div>
+          <div id="quizWorkspace">
+            <div style="padding:28px;text-align:center;background:var(--bg-secondary);border-radius:var(--radius-sm);border:1px dashed var(--border);">
+              <p class="muted">Pick a note above and tap <strong>Generate Quiz</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin-bottom:12px;">Quiz History</h2>
+          <div id="quizHistoryList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRESS & TREE -->
+    <section id="view-progress" class="view">
+      <div class="grid-2">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h2>NEXA Tree</h2>
+            <span class="pill" id="treeStageBadge">Stage 1</span>
+          </div>
+          <div class="tree-stage-box">
+            <svg id="nexaTreeSvg" width="220" height="200" viewBox="0 0 240 220"></svg>
+            <h3 id="treeStageTitle" style="margin-top:8px;">Seedling of Curiosity</h3>
+            <p class="muted" id="treePointsSummary">0 / 100 LP</p>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="treeMainProgress" style="width:0%"></div>
+            </div>
+          </div>
+          <h3 style="margin:16px 0 10px;">Milestones</h3>
+          <div id="milestonesList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin-bottom:12px;">Statistics</h2>
+          <div class="grid-stats" style="grid-template-columns:1fr 1fr;">
+            <div style="background:var(--bg-secondary);padding:12px;border-radius:var(--radius-sm);">
+              <div class="label-xs">Notes</div>
+              <div class="stat-val" id="progTotalNotes">0</div>
+            </div>
+            <div style="background:var(--bg-secondary);padding:12px;border-radius:var(--radius-sm);">
+              <div class="label-xs">Quizzes</div>
+              <div class="stat-val" id="progTotalQuizzes">0</div>
+            </div>
+            <div style="background:var(--bg-secondary);padding:12px;border-radius:var(--radius-sm);">
+              <div class="label-xs">Avg Accuracy</div>
+              <div class="stat-val" id="progAvgAcc">—</div>
+            </div>
+            <div style="background:var(--bg-secondary);padding:12px;border-radius:var(--radius-sm);">
+              <div class="label-xs">Focus Mins</div>
+              <div class="stat-val" id="progFocusMins">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS & BRAIN ASSISTANT -->
+    <section id="view-settings" class="view">
+      <div class="grid-2">
+        <div class="card">
+          <h2 style="margin-bottom:8px;">NEXA Brain Assistant</h2>
+          <p class="muted" style="margin-bottom:12px;">Ask questions from your stored notes.</p>
+          <div style="display:flex;gap:8px;margin-bottom:12px;">
+            <input type="text" id="brainQueryInput" placeholder="Ask about your notes..." onkeydown="if(event.key==='Enter') askNexaBrain()">
+            <button class="btn btn-primary" onclick="askNexaBrain()">Ask</button>
+          </div>
+          <div id="brainChatOutput" style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;min-height:110px;font-size:14px;">
+            <span class="muted">Ask anything about your saved study notes.</span>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+          <h2>Preferences</h2>
+          <div>
+            <label class="label-xs" style="display:block;margin-bottom:6px;">Theme</label>
+            <select id="themeSelect" onchange="changeTheme(this.value)">
+              <option value="dark">Dark Charcoal (Default)</option>
+              <option value="light">Soft Light</option>
+            </select>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div>
+              <label class="label-xs" style="display:block;margin-bottom:6px;">Focus (min)</label>
+              <input type="number" id="focusDurInput" min="1" max="120" value="25" onchange="updateTimerSettings()">
+            </div>
+            <div>
+              <label class="label-xs" style="display:block;margin-bottom:6px;">Short Break (min)</label>
+              <input type="number" id="shortBreakInput" min="1" max="30" value="5" onchange="updateTimerSettings()">
+            </div>
+          </div>
+          <div>
+            <label class="label-xs" style="display:block;margin-bottom:8px;">Backup & Data</label>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="btn" onclick="exportData()">Export JSON</button>
+              <label class="btn" style="cursor:pointer;">Import JSON<input type="file" accept=".json" style="display:none;" onchange="importData(event)"></label>
+              <button class="btn btn-danger" onclick="clearAllData()">Reset Data</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toastEl"></div>
+
+<script>
+  const STORAGE_KEY = 'nexa_ecosystem_db_v1';
+
+  const DEFAULT_STATE = {
+    theme: 'dark',
+    points: 45,
+    focusMinutes: 25,
+    focusSessions: 1,
+    timerConfig: { focus: 25, short: 5, long: 15 },
+    activeFolderId: 'all',
+    activeNoteId: 'note-1',
+    folders: [
+      { id: 'f-sci', name: 'Science' },
+      { id: 'f-math', name: 'Mathematics' },
+      { id: 'f-hist', name: 'History' }
+    ],
+    notes: [
+      {
+        id: 'note-1',
+        folderId: 'f-sci',
+        title: 'Photosynthesis & Cellular Energy',
+        content: '<h2>Photosynthesis</h2><p><b>Photosynthesis</b> is the biological process through which green plants convert light energy into chemical energy stored in glucose.</p><ul><li><b>Inputs:</b> Carbon dioxide (CO2), water (H2O), and sunlight.</li><li><b>Outputs:</b> Glucose (C6H12O6) and oxygen (O2).</li><li><b>Chlorophyll:</b> The green pigment inside chloroplasts that absorbs light energy.</li></ul>',
+        updatedAt: new Date().toISOString(),
+        analysis: {
+          topics: ['Photosynthesis', 'Chlorophyll', 'Cellular Energy'],
+          definitions: [
+            { term: 'Photosynthesis', def: 'Biological process converting light energy into chemical energy stored in glucose.' },
+            { term: 'Chlorophyll', def: 'Green pigment inside chloroplasts that absorbs light energy.' }
+          ],
+          facts: [
+            'Inputs: Carbon dioxide (CO2), water (H2O), and sunlight.',
+            'Outputs: Glucose (C6H12O6) and oxygen (O2).'
+          ]
+        }
+      },
+      {
+        id: 'note-2',
+        folderId: 'f-math',
+        title: 'Quadratic Equations',
+        content: '<h2>Standard Form</h2><p>A <b>quadratic equation</b> is written as ax² + bx + c = 0, where a ≠ 0.</p><ul><li><b>Discriminant:</b> Δ = b² - 4ac determines the number of real roots.</li></ul>',
+        updatedAt: new Date(Date.now() - 3600000).toISOString(),
+        analysis: null
+      }
+    ],
+    quizHistory: [],
+    activityLog: [
+      { text: 'Completed a 25-minute Focus session (+25 LP)', time: 'Today' },
+      { text: 'Analysed "Photosynthesis & Cellular Energy" (+10 LP)', time: 'Today' }
+    ]
+  };
+
+  let state = loadState();
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(raw));
+    } catch (e) {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    refreshAllUI();
+  }
+
+  function logActivity(text) {
+    const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    state.activityLog.unshift({ text, time });
+    if (state.activityLog.length > 20) state.activityLog.pop();
+  }
+
+  function awardPoints(amount, reason) {
+    state.points += amount;
+    logActivity(`\${reason} (+\({amount} LP)`); setMascotMood('celebrating', `+\){amount} LP earned!`);
+    showToast(`+amount LP — {reason}`);
+    saveState();
+  }
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchView(btn.dataset.view));
+  });
+
+  function switchView(viewId) {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === viewId));
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `view-\({viewId}`)); refreshAllUI(); }  function changeTheme(theme) { state.theme = theme; document.documentElement.setAttribute('data-theme', theme); saveState(); }  let mascotTimer = null; function setMascotMood(mood, message) { const bot = document.getElementById('sidebarMascot'); const msgEl = document.getElementById('mascotMsg'); if (bot) bot.className = `mascot-bot \){mood}`;
+    if (msgEl) msgEl.textContent = message;
+    clearTimeout(mascotTimer);
+    mascotTimer = setTimeout(() => {
+      if (bot) bot.className = 'mascot-bot';
+      if (msgEl) msgEl.textContent = 'Ready to learn.';
+    }, 3500);
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toastEl');
+    el.textContent = msg;
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 2500);
+  }
+
+  let autoSaveTimeout = null;
+
+  function createFolder() {
+    const name = prompt('Enter new folder name:');
+    if (!name || !name.trim()) return;
+    const id = 'f-' + Date.now();
+    state.folders.push({ id, name: name.trim() });
+    state.activeFolderId = id;
+    logActivity(`Created folder "\${name.trim()}"`);
+    saveState();
+  }
+
+  function createNewNoteFlow() {
+    switchView('notes');
+    createNote();
+  }
+
+  function createNote() {
+    const folderId = state.activeFolderId === 'all' ? (state.folders[0]?.id || 'f-sci') : state.activeFolderId;
+    const id = 'note-' + Date.now();
+    state.notes.unshift({
+      id, folderId, title: 'Untitled Note',
+      content: '<p>Write your notes here...</p>',
+      updatedAt: new Date().toISOString(),
+      analysis: null, pointsAwarded: false
+    });
+    state.activeNoteId = id;
+    logActivity('Created a new note');
+    saveState();
+    loadActiveNoteIntoEditor();
+  }
+
+  function selectNote(id) {
+    state.activeNoteId = id;
+    saveState();
+    loadActiveNoteIntoEditor();
+  }
+
+  function loadActiveNoteIntoEditor() {
+    const note = state.notes.find(n => n.id === state.activeNoteId);
+    const emptyEl = document.getElementById('emptyEditorState');
+    const activeEl = document.getElementById('activeEditorContainer');
+
+    if (!note) {
+      emptyEl.style.display = 'block';
+      activeEl.style.display = 'none';
+      return;
+    }
+
+    emptyEl.style.display = 'none';
+    activeEl.style.display = 'block';
+
+    document.getElementById('noteTitleInput').value = note.title;
+    document.getElementById('noteEditorSurface').innerHTML = note.content;
+    document.getElementById('noteTimestampLabel').textContent = 'Edited: ' + new Date(note.updatedAt).toLocaleString();
+
+    const folderSel = document.getElementById('noteFolderSelect');
+    folderSel.innerHTML = state.folders.map(f => `<option value="\${f.id}" f.id === note.folderId ? 'selected' : ''>{f.name}</option>`).join('');
+
+    renderBrainAnalysis(note);
+  }
+
+  function scheduleAutoSave() {
+    document.getElementById('saveStatusLabel').textContent = 'Saving...';
+    clearTimeout(autoSaveTimeout);
+    autoSaveTimeout = setTimeout(() => {
+      const note = state.notes.find(n => n.id === state.activeNoteId);
+      if (!note) return;
+      note.title = document.getElementById('noteTitleInput').value.trim() || 'Untitled Note';
+      note.content = document.getElementById('noteEditorSurface').innerHTML;
+      note.folderId = document.getElementById('noteFolderSelect').value;
+      note.updatedAt = new Date().toISOString();
+
+      const plainLen = document.getElementById('noteEditorSurface').innerText.trim().length;
+      if (!note.pointsAwarded && plainLen >= 60) {
+        note.pointsAwarded = true;
+        awardPoints(15, `Developed note "\({note.title}"`); } else { saveState(); } document.getElementById('saveStatusLabel').textContent = 'Saved'; }, 450); }  function deleteCurrentNote() { const note = state.notes.find(n => n.id === state.activeNoteId); if (!note \vert{}\vert{} !confirm(`Delete "\){note.title}"?`)) return;
+    state.notes = state.notes.filter(n => n.id !== note.id);
+    state.activeNoteId = state.notes[0]?.id || null;
+    logActivity(`Deleted note "\${note.title}"`);
+    saveState();
+    loadActiveNoteIntoEditor();
+  }
+
+  function execFormat(cmd, val = null) { document.execCommand(cmd, false, val); scheduleAutoSave(); }
+  function insertHighlight() { document.execCommand('hiliteColor', false, 'rgba(167, 139, 250, 0.32)'); scheduleAutoSave(); }
+  function insertChecklist() { document.execCommand('insertHTML', false, '<div><input type="checkbox"> Task</div>'); scheduleAutoSave(); }
+
+  let recognition = null, isRecording = false;
+  function toggleSpeechTranscription() {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const statusEl = document.getElementById('speechStatusLabel');
+    const btn = document.getElementById('micRecordBtn');
+
+    if (!SpeechRec) { statusEl.textContent = 'Voice input unavailable on this browser.'; return; }
+    if (isRecording && recognition) { recognition.stop(); return; }
+
+    recognition = new SpeechRec();
+    recognition.continuous = true;
+    recognition.lang = 'en-US';
+    recognition.onstart = () => {
+      isRecording = true;
+      btn.textContent = '⏹ Stop';
+      btn.classList.add('btn-danger');
+      statusEl.textContent = 'Listening...';
+    };
+    recognition.onresult = (e) => {
+      const text = e.results[e.results.length - 1][0].transcript;
+      document.getElementById('noteEditorSurface').innerHTML += `<p>\({text}</p>`; scheduleAutoSave(); }; recognition.onend = () => { isRecording = false; btn.textContent = '🎙 Voice'; btn.classList.remove('btn-danger'); statusEl.textContent = 'Saved transcript.'; }; recognition.start(); }  function analyseCurrentNote() { const note = state.notes.find(n => n.id === state.activeNoteId); if (!note) return;  const div = document.createElement('div'); div.innerHTML = note.content; const rawText = div.innerText.trim(); if (rawText.length < 20) { showToast('Write a bit more before analysing.'); return; }  const sentences = rawText.split(/[.!?]+/).map(s => s.trim()).filter(s => s.length > 12); const boldEls = Array.from(div.querySelectorAll('b, strong')).map(el => el.innerText.replace(':', '').trim()).filter(Boolean); const topics = [...new Set([note.title, ...boldEls])].slice(0, 6); const definitions = [];  sentences.forEach(s => { const m = s.match(/^([A-Za-z0-9\s\-]{2,35})\s+(is\vert{}are\vert{}refers to\vert{}means)\s+(.+)$/i); if (m) definitions.push({ term: m[1].trim(), def: `\){m[2]} \({m[3]}.` }); }); if (definitions.length === 0 && sentences.length > 0) { definitions.push({ term: note.title, def: sentences[0] + '.' }); }  note.analysis = { topics, definitions: definitions.slice(0, 4), facts: sentences.slice(0, 4).map(s => s + '.') }; renderBrainAnalysis(note); awardPoints(10, `Analysed "\){note.title}"`);
+  }
+
+  function renderBrainAnalysis(note) {
+    const box = document.getElementById('brainAnalysisContent');
+    if (!note.analysis) {
+      box.innerHTML = '<span class="muted">Tap "Analyse" to extract key concepts and definitions.</span>';
+      return;
+    }
+    const { topics, definitions, facts } = note.analysis;
+    box.innerHTML = `
+      <div style="margin-bottom:8px;">\${topics.map(t => `<span class="pill">${t}</span>`).join('')}</div>
+      <div style="margin-bottom:8px;">\${definitions.map(d => `<div style="font-size:13px;margin-bottom:4px;"><strong>${d.term}:</strong> ${d.def}</div>`).join('')}</div>
+      <ul style="padding-left:18px;font-size:13px;">\${facts.map(f => `<li>${f}</li>`).join('')}</ul>
+    `;
+  }
+
+  function askNexaBrain() {
+    const q = document.getElementById('brainQueryInput').value.trim().toLowerCase();
+    const out = document.getElementById('brainChatOutput');
+    if (!q) return;
+
+    const matches = state.notes.filter(n =>
+      n.title.toLowerCase().includes(q) || n.content.toLowerCase().includes(q) ||
+      q.split(/\s+/).some(w => w.length > 3 && n.content.toLowerCase().includes(w))
+    );
+
+    if (matches.length > 0) {
+      const top = matches[0];
+      const div = document.createElement('div');
+      div.innerHTML = top.content;
+      out.innerHTML = `<div style="margin-bottom:6px;"><span class="pill">From Note: top.title</span></div><p>{div.innerText.slice(0, 260)}</p>`;
+    } else {
+      out.innerHTML = `<p class="muted">No matching note found for "\${q}". Create a note on this topic first.</p>`;
+    }
+  }
+
+  let currentQuiz = null;
+
+  function generateQuizFromCurrentNote() {
+    const note = state.notes.find(n => n.id === state.activeNoteId);
+    if (!note) return;
+    if (!note.analysis) analyseCurrentNote();
+    switchView('recall');
+    document.getElementById('quizSourceSelect').value = note.id;
+    startGeneratedQuiz();
+  }
+
+  function startGeneratedQuiz() {
+    const sourceVal = document.getElementById('quizSourceSelect').value;
+    const pool = sourceVal === 'all' ? state.notes.filter(n => n.analysis) : state.notes.filter(n => n.id === sourceVal);
+    if (pool.length === 0) { showToast('Analyse at least one note first.'); return; }
+
+    const questions = [];
+    pool.forEach(note => {
+      if (!note.analysis) return;
+      note.analysis.definitions.forEach((d, idx) => {
+        const distractors = ['A passive storage mechanism.', 'An unrelated historical label.'];
+        const options = [d.def, ...distractors].sort(() => Math.random() - 0.5);
+        questions.push({
+          id: `\${note.id}-q-\({idx}`, prompt: `From "\){note.title}", what defines \${d.term}?`,
+          options, answer: d.def
+        });
+      });
+      note.analysis.facts.slice(0, 2).forEach((fact, idx) => {
+        questions.push({
+          id: `note.id-tf-{idx}`,
+          prompt: `True or False: \${fact}`,
+          options: ['True', 'False'], answer: 'True'
+        });
+      });
+    });
+
+    currentQuiz = { sourceTitle: sourceVal === 'all' ? 'All Analysed Notes' : pool[0].title, questions: questions.slice(0, 5), answers: {} };
+    renderActiveQuiz();
+  }
+
+  function renderActiveQuiz() {
+    const container = document.getElementById('quizWorkspace');
+    container.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        \${currentQuiz.questions.map((q, i) => `
+          <div style="background:var(--bg-secondary);padding:12px;border-radius:var(--radius-sm);border:1px solid var(--border);">
+            <div style="font-weight:500;margin-bottom:8px;">${i + 1}. ${q.prompt}</div>
+            ${q.options.map(opt => `
+              <label style="display:flex;align-items:center;gap:8px;padding:6px;cursor:pointer;font-size:13px;">
+                <input type="radio" name="\${q.id}" value="\({opt.replace(/"/g, '&quot;')}" style="width:auto;" onchange="currentQuiz.answers['\){q.id}'] = this.value">
+                <span>\${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+        `).join('')}
+      </div>
+      <button class="btn btn-primary" style="margin-top:14px;width:100%;" onclick="submitActiveQuiz()">Submit Quiz</button>
+    `;
+  }
+
+  function submitActiveQuiz() {
+    if (!currentQuiz) return;
+    let correct = 0;
+    const total = currentQuiz.questions.length;
+    const breakdown = currentQuiz.questions.map(q => {
+      const userAns = currentQuiz.answers[q.id] || 'No answer';
+      const isCorrect = userAns === q.answer;
+      if (isCorrect) correct++;
+      return { prompt: q.prompt, userAns, correctAns: q.answer, isCorrect };
+    });
+
+    const accuracy = Math.round((correct / total) * 100);
+    const earned = 20 + Math.round(accuracy * 0.2);
+
+    state.quizHistory.unshift({ date: new Date().toLocaleDateString(), source: currentQuiz.sourceTitle, score: `correct/{total}`, accuracy });
+
+    document.getElementById('quizWorkspace').innerHTML = `
+      <div style="background:var(--bg-secondary);padding:14px;border-radius:var(--radius-sm);border:1px solid var(--success);margin-bottom:12px;">
+        <h3>Score: \${correct}/total ({accuracy}%)</h3>
+        <p class="muted">+\${earned} LP added to your NEXA Tree.</p>
+      </div>
+      \${breakdown.map((b, i) => `
+        <div style="padding:10px;margin-bottom:8px;border-radius:var(--radius-sm);background:var(--bg-secondary);border-left:3px solid ${b.isCorrect ? 'var(--success)' : 'var(--error)'};">
+          <div style="font-size:13px;font-weight:600;">${i + 1}. ${b.prompt}</div>
+          <div style="font-size:12px;color:${b.isCorrect ? 'var(--success)' : 'var(--error)'};">You: ${b.userAns}</div>
+          ${!b.isCorrect ? `<div style="font-size:12px;color:var(--text-secondary);">Answer: \${b.correctAns}</div>` : ''}
+        </div>
+      `).join('')}
+    `;
+    currentQuiz = null;
+    awardPoints(earned, `Completed Recall Quiz (\({accuracy}\%)`); }  let timerMode = 'focus', remainingSeconds = state.timerConfig.focus * 60, timerEndTimestamp = null, timerInterval = null;  function setTimerMode(mode) { pauseTimer(); timerMode = mode; remainingSeconds = state.timerConfig[mode] * 60; const labels = { focus: 'Focus', short: 'Short Break', long: 'Long Break' }; document.getElementById('timerModeBadge').textContent = labels[mode]; updateTimerDisplay(); }  function toggleTimer() { timerInterval ? pauseTimer() : focusTimerStart(); }  function focusTimerStart() { if (timerInterval) return; timerEndTimestamp = Date.now() + remainingSeconds * 1000; document.getElementById('timerToggleBtn').textContent = 'Pause'; timerInterval = setInterval(() => { const diff = Math.max(0, Math.round((timerEndTimestamp - Date.now()) / 1000)); remainingSeconds = diff; updateTimerDisplay(); if (diff <= 0) completeTimerSession(); }, 250); }  function pauseTimer() { clearInterval(timerInterval); timerInterval = null; document.getElementById('timerToggleBtn').textContent = 'Start'; }  function resetTimer() { pauseTimer(); remainingSeconds = state.timerConfig[timerMode] * 60; updateTimerDisplay(); } function skipTimer() { completeTimerSession(); }  function completeTimerSession() { pauseTimer(); if (timerMode === 'focus') { const mins = state.timerConfig.focus; state.focusMinutes += mins; state.focusSessions += 1; awardPoints(25, `Finished \){mins}m Focus session`);
+      setTimerMode('short');
+    } else {
+      showToast('Break finished!');
+      setTimerMode('focus');
+    }
+  }
+
+  function updateTimerDisplay() {
+    const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
+    const secs = String(remainingSeconds % 60).padStart(2, '0');
+    document.getElementById('timerDisplay').textContent = `\${mins}:\({secs}`; }  function updateTimerSettings() { state.timerConfig.focus = Math.max(1, parseInt(document.getElementById('focusDurInput').value) \vert{}\vert{} 25); state.timerConfig.short = Math.max(1, parseInt(document.getElementById('shortBreakInput').value) \vert{}\vert{} 5); saveState(); resetTimer(); }  const TREE_STAGES = [ { stage: 1, min: 0, max: 100, name: 'Seedling of Curiosity' }, { stage: 2, min: 100, max: 250, name: 'Sapling of Understanding' }, { stage: 3, min: 250, max: 500, name: 'Branching Scholar' }, { stage: 4, min: 500, max: 1000, name: 'Canopy of Mastery' } ];  function renderNexaTree() { const info = TREE_STAGES.find(s => state.points >= s.min && state.points < s.max) \vert{}\vert{} TREE_STAGES[TREE_STAGES.length - 1]; const pct = Math.min(100, Math.round(((state.points - info.min) / (info.max - info.min)) * 100));  document.getElementById('statTreeStage').textContent = `Stage \){info.stage}`;
+    document.getElementById('dashNextMilestone').textContent = `Next: \({info.max} LP`; document.getElementById('dashTreeProgress').style.width = `\){pct}%`;
+    document.getElementById('treeStageBadge').textContent = `Stage \({info.stage}`; document.getElementById('treeStageTitle').textContent = info.name; document.getElementById('treePointsSummary').textContent = `\){state.points} / \({info.max} LP`; document.getElementById('treeMainProgress').style.width = `\){pct}%`;
+
+    const svg = document.getElementById('nexaTreeSvg');
+    const trunkHeight = 35 + info.stage * 18;
+    let graphics = `<rect x="40" y="195" width="160" height="6" rx="3" fill="#303030"/>`;
+    graphics += `<rect x="114" y="195 - trunkHeight" width="12" height="{trunkHeight}" rx="4" fill="#8D6E63"/>`;
+    if (info.stage >= 1) graphics += `<circle cx="120" cy="\${195 - trunkHeight}" r="22" fill="#81C995" opacity="0.85"/>`;
+    if (info.stage >= 2) {
+      graphics += `<circle cx="96" cy="\${195 - trunkHeight + 8}" r="24" fill="#66BB6A" opacity="0.8"/>`;
+      graphics += `<circle cx="144" cy="\${195 - trunkHeight + 8}" r="24" fill="#66BB6A" opacity="0.8"/>`;
+    }
+    if (info.stage >= 3) {
+      graphics += `<circle cx="120" cy="\${195 - trunkHeight - 22}" r="30" fill="#81C995" opacity="0.9"/>`;
+      graphics += `<circle cx="82" cy="\${195 - trunkHeight - 8}" r="22" fill="#A78BFA" opacity="0.45"/>`;
+      graphics += `<circle cx="158" cy="\${195 - trunkHeight - 8}" r="22" fill="#A78BFA" opacity="0.45"/>`;
+    }
+    if (info.stage >= 4) graphics += `<circle cx="120" cy="\${195 - trunkHeight - 36}" r="10" fill="#E5B96B"/>`;
+    svg.innerHTML = graphics;
+
+    document.getElementById('milestonesList').innerHTML = TREE_STAGES.map(s => {
+      const unlocked = state.points >= s.min;
+      return `<div style="display:flex;justify-content:space-between;padding:8px 10px;background:var(--bg-secondary);border-radius:8px;font-size:13px;">
+        <span>Stage s.stage: {s.name}</span>
+        <span style="color:unlocked ? 'var(--success)' : 'var(--text-disabled)';">{unlocked ? '✓ Unlocked' : s.min + ' LP'}</span>
+      </div>`;
+    }).join('');
+  }
+
+  function exportData() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `nexa-backup-\${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importData(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(e.target.result));
+        saveState();
+        loadActiveNoteIntoEditor();
+        showToast('Backup restored.');
+      } catch (err) { showToast('Invalid JSON file.'); }
+    };
+    reader.readAsText(file);
+  }
+
+  function clearAllData() {
+    if (!confirm('Reset all NEXA data?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    saveState();
+    loadActiveNoteIntoEditor();
+  }
+
+  function renderNotesSidebar() {
+    const search = document.getElementById('noteSearchInput').value.toLowerCase();
+    document.getElementById('folderList').innerHTML = [
+      `<div class="folder-item \${state.activeFolderId === 'all' ? 'active' : ''}" onclick="state.activeFolderId='all';saveState();"><span>All Notes</span><span>\${state.notes.length}</span></div>`,
+      ...state.folders.map(f => {
+        const count = state.notes.filter(n => n.folderId === f.id).length;
+        return `<div class="folder-item state.activeFolderId === f.id ? 'active' : ''" onclick="state.activeFolderId='{f.id}';saveState();"><span>📁 f.name</span><span>{count}</span></div>`;
+      })
+    ].join('');
+
+    const filtered = state.notes.filter(n => {
+      const matchFolder = state.activeFolderId === 'all' || n.folderId === state.activeFolderId;
+      const matchQuery = !search || n.title.toLowerCase().includes(search) || n.content.toLowerCase().includes(search);
+      return matchFolder && matchQuery;
+    });
+
+    document.getElementById('notesList').innerHTML = filtered.length
+      ? filtered.map(n => `<div class="note-list-item n.id === state.activeNoteId ? 'active' : ''" onclick="selectNote('{n.id}')"><span>n.title</span><span>{n.analysis ? '✦' : ''}</span></div>`).join('')
+      : '<div class="muted" style="padding:8px;">No notes found.</div>';
+  }
+
+  function refreshAllUI() {
+    document.documentElement.setAttribute('data-theme', state.theme);
+    document.getElementById('themeSelect').value = state.theme;
+    document.getElementById('focusDurInput').value = state.timerConfig.focus;
+    document.getElementById('shortBreakInput').value = state.timerConfig.short;
+
+    const hr = new Date().getHours();
+    const greet = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
+    document.getElementById('greetingText').textContent = `\({greet}, Scholar`; document.getElementById('currentDateText').textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' }); document.getElementById('headerPointsBadge').textContent = `\){state.points} LP`;
+
+    const analysedCount = state.notes.filter(n => n.analysis).length;
+    const avgAcc = state.quizHistory.length
+      ? Math.round(state.quizHistory.reduce((acc, q) => acc + q.accuracy, 0) / state.quizHistory.length) + '%'
+      : '—';
+
+    document.getElementById('statPoints').textContent = state.points;
+    document.getElementById('statNotes').textContent = state.notes.length;
+    document.getElementById('statAnalysed').textContent = `\({analysedCount} analysed`; document.getElementById('statAccuracy').textContent = avgAcc; document.getElementById('statQuizzes').textContent = `\){state.quizHistory.length} quizzes`;
+    document.getElementById('statFocus').textContent = `\({state.focusMinutes}m`; document.getElementById('statSessions').textContent = `\){state.focusSessions} sessions`;
+
+    document.getElementById('progTotalNotes').textContent = state.notes.length;
+    document.getElementById('progTotalQuizzes').textContent = state.quizHistory.length;
+    document.getElementById('progAvgAcc').textContent = avgAcc;
+    document.getElementById('progFocusMins').textContent = state.focusMinutes;
+
+    document.getElementById('continueLearningList').innerHTML = state.notes.slice(0, 3).map(n =>
+      `<div style="display:flex;justify-content:space-between;padding:8px 10px;background:var(--bg-secondary);border-radius:8px;cursor:pointer;" onclick="selectNote('\${n.id}');switchView('notes');">
+        <span style="font-size:13px;font-weight:500;">\${n.title}</span>
+        <span class="muted">\${n.analysis ? 'Analysed' : 'Draft'}</span>
+      </div>`
+    ).join('') || '<p class="muted">No notes yet.</p>';
+
+    document.getElementById('recentActivityList').innerHTML = state.activityLog.slice(0, 5).map(a =>
+      `<div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px solid var(--border);">
+        <span>\${a.text}</span><span class="muted">\${a.time}</span>
+      </div>`
+    ).join('');
+
+    const quizSel = document.getElementById('quizSourceSelect');
+    const prevSel = quizSel.value;
+    quizSel.innerHTML = `<option value="all">All Analysed
