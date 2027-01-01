@@ -1,0 +1,20 @@
+
+{
+  "name": "NEXA — Your Learning Space",
+  "short_name": "NEXA",
+  "description": "A personal knowledge and learning workspace.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101114",
+  "theme_color": "#101114",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
