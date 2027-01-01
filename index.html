@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090c">
+  <title>NEXA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">N</div>
+        <span>NEXA</span>
+      </div>
+
+      <div class="nav-label">WORKSPACE</div>
+
+      <nav>
+        <button class="nav-item active" data-page="ai">
+          <span class="nav-icon">✳</span> AI Workspace
+        </button>
+        <button class="nav-item" data-page="library">
+          <span class="nav-icon">▤</span> Library
+        </button>
+        <button class="nav-item" data-page="audio">
+          <span class="nav-icon">◉</span> Audio
+        </button>
+        <button class="nav-item" data-page="focus">
+          <span class="nav-icon">◷</span> Focus
+        </button>
+        <button class="nav-item" data-page="insights">
+          <span class="nav-icon">⌁</span> Insights
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="profile">
+          <div class="avatar">N</div>
+          <div>
+            <strong>My workspace</strong>
+            <small>Personal learning space</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu" id="menuButton">☰</button>
+          <div>
+            <div class="page-eyebrow">YOUR LEARNING SPACE</div>
+            <h1>AI Workspace</h1>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="connection-status">
+            <span class="status-dot"></span>
+            Workspace
+          </span>
+          <button class="icon-button" id="newChatButton" title="New chat">＋</button>
+        </div>
+      </header>
+
+      <section class="workspace">
+
+        <section class="notes-panel" id="notesPanel">
+          <div class="panel-heading">
+            <div>
+              <span class="section-kicker">CONTEXT</span>
+              <h2>Learning material</h2>
+            </div>
+            <button class="subtle-button" id="clearNotesButton">Clear</button>
+          </div>
+
+          <p class="panel-description">
+            Add notes or material for NEXA AI to use during your session.
+          </p>
+
+          <textarea
+            id="notesInput"
+            placeholder="Paste your notes, questions, or learning material here..."
+          ></textarea>
+
+          <div class="notes-footer">
+            <span id="notesCount">0 characters</span>
+            <span class="context-indicator">Session context</span>
+          </div>
+
+          <div class="context-card">
+            <div class="context-symbol">✳</div>
+            <div>
+              <strong>Context awareness</strong>
+              <p>Your material can be used as context when AI is connected.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="chat-panel" id="chatPanel">
+
+          <div class="chat-toolbar">
+            <div class="chat-title">
+              <span class="ai-symbol">✳</span>
+              <div>
+                <strong>NEXA AI</strong>
+                <small>Learning companion</small>
+              </div>
+            </div>
+
+            <button class="subtle-button" id="clearChatButton">
+              Clear conversation
+            </button>
+          </div>
+
+          <div class="chat-content" id="chatContent">
+
+            <div class="empty-state" id="emptyState">
+              <div class="greeting-content">
+                <div class="greeting-label">NEXA AI · LEARNING SPACE</div>
+                <h2 id="greeting">Good evening.</h2>
+                <p>What would you like to explore today?</p>
+              </div>
+            </div>
+
+            <div class="messages" id="messages"></div>
+
+          </div>
+
+          <div class="chat-bottom">
+
+            <div class="mode-row">
+              <span class="mode-label">LEARNING MODE</span>
+              <select id="learningMode">
+                <option value="Learn">Learn</option>
+                <option value="Understand">Understand</option>
+                <option value="Socratic">Socratic</option>
+                <option value="Practice">Practice</option>
+                <option value="Recall">Recall</option>
+                <option value="Analyse">Analyse</option>
+              </select>
+            </div>
+
+            <form id="chatForm" class="composer">
+              <textarea
+                id="messageInput"
+                rows="1"
+                placeholder="Ask anything..."
+                autocomplete="off"
+                required
+              ></textarea>
+
+              <button type="submit" id="sendButton" aria-label="Send message">
+                ↑
+              </button>
+            </form>
+
+            <div class="composer-hint">
+              NEXA is a learning environment. Think, question, understand.
+            </div>
+
+          </div>
+
+        </section>
+      </section>
+
+      <div class="mobile-panel-switch">
+        <button class="mobile-tab active" data-mobile-panel="chatPanel">AI Chat</button>
+        <button class="mobile-tab" data-mobile-panel="notesPanel">Learning Material</button>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
