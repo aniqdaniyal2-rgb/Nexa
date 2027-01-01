@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101114">
+  <title>NEXA — Your Learning Space</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon">N</div>
+      <div>
+        <h2>NEXA</h2>
+        <span>YOUR LEARNING SPACE</span>
+      </div>
+      <button class="icon-btn close-sidebar" id="closeSidebar">×</button>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <nav>
+      <button class="nav-item active" data-page="dashboard">
+        <span>⌂</span> Overview
+      </button>
+      <button class="nav-item" data-page="notes">
+        <span>▤</span> All notes
+      </button>
+      <button class="nav-item" data-page="audio">
+        <span>◉</span> Audio studio
+      </button>
+      <button class="nav-item" data-page="insights">
+        <span>✧</span> Insights
+      </button>
+    </nav>
+
+    <div class="folder-heading">
+      <span class="nav-label">YOUR FOLDERS</span>
+      <button class="icon-btn" id="addFolder" title="New folder">+</button>
+    </div>
+
+    <div id="folderList" class="folder-list"></div>
+
+    <div class="sidebar-bottom">
+      <div class="storage-info">
+        <div class="storage-top">
+          <span>LOCAL WORKSPACE</span>
+          <span>● ACTIVE</span>
+        </div>
+        <div class="storage-bar"><div></div></div>
+        <small>Your notes are saved on this device.</small>
+      </div>
+      <button class="nav-item" id="themeToggle">
+        <span>◐</span> Change appearance
+      </button>
+      <button class="nav-item" id="exportData">
+        <span>⇩</span> Export workspace
+      </button>
+      <button class="nav-item" id="importButton">
+        <span>⇧</span> Import workspace
+      </button>
+      <input type="file" id="importFile" accept=".json" hidden>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuButton">☰</button>
+
+      <div class="breadcrumb">
+        <span>NEXA</span>
+        <span>/</span>
+        <strong id="pageName">Overview</strong>
+      </div>
+
+      <div class="top-actions">
+        <div class="search-box">
+          <span>⌕</span>
+          <input id="searchInput" placeholder="Search your workspace..." type="search">
+          <kbd>/</kbd>
+        </div>
+        <button class="primary-btn" id="topNewNote">＋ New note</button>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+
+      <section class="page active" id="dashboard">
+
+        <div class="welcome">
+          <div>
+            <div class="eyebrow">YOUR PERSONAL KNOWLEDGE SPACE</div>
+            <h1>Welcome back.</h1>
+            <p>Think clearly. Learn deeply. Keep everything organised.</p>
+          </div>
+          <div class="date-display" id="currentDate"></div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span>TOTAL NOTES</span>
+            <strong id="totalNotes">0</strong>
+            <small>Saved in your workspace</small>
+          </div>
+          <div class="stat-card">
+            <span>FOLDERS</span>
+            <strong id="totalFolders">0</strong>
+            <small>Your organised collections</small>
+          </div>
+          <div class="stat-card">
+            <span>WORDS WRITTEN</span>
+            <strong id="totalWords">0</strong>
+            <small>Across all your notes</small>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <h2>Recent notes</h2>
+            <p>Pick up where you left off.</p>
+          </div>
+          <button class="text-btn" data-goto="notes">View all →</button>
+        </div>
+
+        <div class="notes-grid" id="recentNotes"></div>
+
+        <div class="empty-state" id="dashboardEmpty">
+          <div class="empty-icon">▤</div>
+          <h3>Your workspace starts here.</h3>
+          <p>Create your first note and start collecting knowledge.</p>
+          <button class="primary-btn" id="firstNote">Create first note</button>
+        </div>
+
+      </section>
+
+      <!-- NOTES -->
+
+      <section class="page" id="notes">
+
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">KNOWLEDGE LIBRARY</div>
+            <h1 id="notesHeading">All notes</h1>
+            <p id="notesSubtitle">Everything you've written, in one place.</p>
+          </div>
+          <button class="primary-btn" id="newNote">＋ Create note</button>
+        </div>
+
+        <div class="filter-row">
+          <span id="noteCount">0 notes</span>
+          <select id="sortNotes">
+            <option value="updated">Recently updated</option>
+            <option value="created">Oldest first</option>
+            <option value="title">Alphabetical</option>
+          </select>
+        </div>
+
+        <div class="notes-grid" id="allNotes"></div>
+
+      </section>
+
+      <!-- NOTE EDITOR -->
+
+      <section class="page" id="editor">
+
+        <div class="editor-toolbar">
+          <button class="text-btn" id="backNotes">← Back to notes</button>
+          <span id="saveStatus">Saved</span>
+          <button class="danger-btn" id="deleteNote">Delete note</button>
+        </div>
+
+        <div class="editor-container">
+
+          <input class="title-input" id="noteTitle"
+            placeholder="Untitled note..." maxlength="150">
+
+          <div class="editor-meta">
+            <select id="noteFolder"></select>
+            <span id="noteUpdated"></span>
+          </div>
+
+          <div class="editor-divider"></div>
+
+          <textarea id="noteBody"
+            placeholder="Start writing your thoughts...
+
+Capture ideas. Explain concepts. Connect information."></textarea>
+
+          <div class="editor-footer">
+            <span id="wordCount">0 words</span>
+            <button class="text-btn" id="analyseNote">✧ Analyse note</button>
+          </div>
+
+          <div id="analysisResult" class="analysis-result" hidden></div>
+
+        </div>
+      </section>
+
+      <!-- AUDIO -->
+
+      <section class="page" id="audio">
+
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">AUDIO WORKSPACE</div>
+            <h1>Audio studio</h1>
+            <p>Capture spoken ideas and turn them into written knowledge.</p>
+          </div>
+        </div>
+
+        <div class="audio-card">
+          <div class="audio-icon">◉</div>
+          <h2>Voice capture</h2>
+          <p>Record audio or use supported browser speech recognition.</p>
+
+          <div class="record-indicator" id="recordIndicator">
+            <span></span> READY
+          </div>
+
+          <div class="audio-controls">
+            <button class="primary-btn" id="recordButton">● Start recording</button>
+            <button class="secondary-btn" id="stopButton" disabled>Stop</button>
+          </div>
+
+          <audio id="audioPlayer" controls hidden></audio>
+
+          <div class="audio-actions">
+            <button class="secondary-btn" id="speechButton">
+              ◉ Start live transcription
+            </button>
+            <button class="secondary-btn" id="importAudioButton">
+              ＋ Import audio
+            </button>
+            <input type="file" id="audioFile" accept="audio/*" hidden>
+          </div>
+        </div>
+
+        <div class="transcript-card">
+          <div class="section-heading">
+            <div>
+              <h2>Transcript</h2>
+              <p>Recognised speech appears here.</p>
+            </div>
+            <button class="text-btn" id="copyTranscript">Copy text</button>
+          </div>
+          <textarea id="transcript"
+            placeholder="Your transcript will appear here..."></textarea>
+          <button class="primary-btn" id="saveTranscript">Save as note</button>
+        </div>
+
+        <p class="notice">
+          Audio recordings can be downloaded. Live transcription depends on
+          browser support and may require an internet connection. Imported
+          audio is playable, but isn't automatically transcribed.
+        </p>
+
+      </section>
+
+      <!-- INSIGHTS -->
+
+      <section class="page" id="insights">
+
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">UNDERSTAND YOUR KNOWLEDGE</div>
+            <h1>Insights</h1>
+            <p>Explore patterns across your collected notes.</p>
+          </div>
+        </div>
+
+        <div class="insight-grid">
+          <div class="stat-card">
+            <span>AVERAGE NOTE LENGTH</span>
+            <strong id="averageWords">0</strong>
+            <small>Words per note</small>
+          </div>
+          <div class="stat-card">
+            <span>KNOWLEDGE ENTRIES</span>
+            <strong id="insightNotes">0</strong>
+            <small>Total saved notes</small>
+          </div>
+        </div>
+
+        <div class="insight-panel">
+          <h2>Frequently used terms</h2>
+          <p>Words that appear most often in your notes.</p>
+          <div id="keywordList" class="keyword-list"></div>
+        </div>
+
+        <div class="insight-panel">
+          <h2>Learning activity</h2>
+          <p>Your most recently updated entries.</p>
+          <div id="activityList"></div>
+        </div>
+
+        <div class="insight-panel">
+          <h2>About analysis</h2>
+          <p>NEXA currently provides local text analysis. AI-powered
+            semantic analysis and deeper reasoning require an AI service
+            integration, which we'll add separately.</p>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
